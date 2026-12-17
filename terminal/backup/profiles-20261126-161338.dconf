@@ -1,0 +1,45 @@
+[/]
+default='6df87c02-b477-4a0f-b3ba-29a27923063d'
+list=['b1dcc9dd-5262-4d8d-a863-c897e6d979b9', '467e1119-ef93-4bd2-a648-91c8d2c8a5a7', '6df87c02-b477-4a0f-b3ba-29a27923063d']
+
+[:467e1119-ef93-4bd2-a648-91c8d2c8a5a7]
+audible-bell=false
+background-color='#16181D'
+bold-color='#EEF1F5'
+bold-color-same-as-fg=false
+bold-is-bright=true
+cursor-background-color='#F2A65A'
+cursor-blink-mode='on'
+cursor-colors-set=true
+cursor-foreground-color='#16181D'
+cursor-shape='ibeam'
+foreground-color='#D4D7DD'
+highlight-background-color='#2F3542'
+highlight-colors-set=true
+highlight-foreground-color='#EEF1F5'
+palette=['#20232B', '#EC6A6A', '#8CCF7E', '#E5C76B', '#6AA6F8', '#C58CEC', '#5FC9C4', '#C0C5CE', '#4B5263', '#FF8B8B', '#A8E39A', '#F2D98C', '#8FBCFF', '#D8A9F5', '#86E0DB', '#EEF1F5']
+scrollbar-policy='never'
+use-theme-colors=false
+use-transparent-background=false
+visible-name='Thema Night'
+
+[:6df87c02-b477-4a0f-b3ba-29a27923063d]
+audible-bell=false
+background-color='#071425'
+bold-color='#FFFBEA'
+bold-color-same-as-fg=false
+bold-is-bright=true
+cursor-background-color='#7AE8EE'
+cursor-blink-mode='on'
+cursor-colors-set=true
+cursor-foreground-color='#071425'
+cursor-shape='ibeam'
+foreground-color='#FFF4D6'
+highlight-background-color='#173A5C'
+highlight-colors-set=true
+highlight-foreground-color='#FFF8E7'
+palette=['#0D2238', '#F07A78', '#5FD3A8', '#F4D58D', '#4FA3E0', '#B48CF2', '#3FD0D9', '#BFD3E2', '#3A5A78', '#FF9E95', '#8BEBC6', '#FFE7B0', '#7CC4F5', '#D0B0FF', '#7AE8EE', '#FFF8E7']
+scrollbar-policy='never'
+use-theme-colors=false
+use-transparent-background=false
+visible-name='Thema Abyss'
