@@ -26,7 +26,20 @@ cd thema/terminal
 
 설치한 뒤 Terminator를 완전히 종료했다가 다시 실행하세요. 테마는 터미널 우클릭 → **프로필**에서 바꿉니다. `./preview.sh`를 실행하면 현재 터미널의 16색을 볼 수 있습니다.
 
+테마 이름은 `Deepsea`나 `"Thema Deepsea"`처럼 써도 됩니다. 대소문자는 구분하지 않습니다.
+
 아래 명령은 모두 `terminal/` 폴더에서 실행합니다.
+
+## Ctrl+Alt+T로 Terminator 열기
+
+Ubuntu 26.04 GNOME에서는 `Ctrl+Alt+T`가 기본으로 Ptyxis를 엽니다. Terminator로 바꾸려면 다음을 실행합니다. 같은 파일이 이미 있으면 덮어씁니다.
+
+```bash
+echo 'terminator.desktop' > ~/.config/ubuntu-xdg-terminals.list
+xdg-terminal-exec --print-id    # terminator.desktop 이 나오면 정상
+```
+
+되돌리려면 `~/.config/ubuntu-xdg-terminals.list`를 삭제합니다. 이 단축키에는 `update-alternatives` 설정이 적용되지 않습니다.
 
 ## 단축키 백업과 복원
 

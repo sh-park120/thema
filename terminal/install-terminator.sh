@@ -5,6 +5,7 @@
 # 사용법: ./install-terminator.sh thema-deepforest          # 프로필로만 추가
 #         ./install-terminator.sh --all                     # themes/ 의 모든 테마를 프로필로 추가
 #         ./install-terminator.sh thema-deepforest --default # 프로필 추가 + 기본(default) 색도 변경
+# 테마 이름은 짧게(Deepsea) 또는 표시 이름("Thema Deepsea")으로 써도 됩니다.
 # 새 프로필은 default 프로필의 색 이외 설정(글꼴, 커서 깜빡임 등)을 이어받습니다.
 set -euo pipefail
 DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -13,13 +14,24 @@ for a in "$@"; do
   case "$a" in
     --default) SET_DEFAULT=1 ;;
     --all) for f in "$DIR"/themes/*.conf; do THEMES+=("$(basename "$f" .conf)"); done ;;
-    -h|--help) sed -n '2,8p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,9p' "$0"; exit 0 ;;
     *) THEMES+=("$a") ;;
   esac
 done
-(( ${#THEMES[@]} )) || { sed -n '2,8p' "$0"; exit 1; }
+(( ${#THEMES[@]} )) || { sed -n '2,9p' "$0"; exit 1; }
 (( SET_DEFAULT && ${#THEMES[@]} > 1 )) && { echo "--default 는 테마 하나와 함께만 쓸 수 있습니다."; exit 1; }
-for t in "${THEMES[@]}"; do [[ -f "$DIR/themes/$t.conf" ]] || { echo "테마 없음: $DIR/themes/$t.conf"; exit 1; }; done
+# 테마 이름 해석: 파일명(thema-deepsea), 짧은 이름(Deepsea), 표시 이름("Thema Deepsea") 모두 허용
+for i in "${!THEMES[@]}"; do
+  t="${THEMES[$i]}"
+  [[ -f "$DIR/themes/$t.conf" ]] && continue
+  n="${t,,}"; n="${n// /-}"; n="thema-${n#thema-}"
+  [[ -f "$DIR/themes/$n.conf" ]] || {
+    { echo "테마 없음: $t"; echo "사용 가능한 테마:"
+      for f in "$DIR"/themes/*.conf; do echo "  $(basename "$f" .conf)"; done; } >&2
+    exit 1
+  }
+  THEMES[i]="$n"
+done
 
 CFG="$HOME/.config/terminator/config"
 mkdir -p "$(dirname "$CFG")" "$DIR/backup"
